@@ -1,0 +1,14 @@
+[
+  { "id": "1", "title": "To Kill a Mockingbird", "author": "Harper Lee", "genre": "Fiction", "year": 1960, "pages": 281, "available": true, "description": "A young girl in 1930s Alabama watches her father defend a man wrongly accused of a crime." },
+  { "id": "2", "title": "1984", "author": "George Orwell", "genre": "Dystopian", "year": 1949, "pages": 328, "available": false, "description": "A man rebels against a government that watches and controls everything." },
+  { "id": "3", "title": "Pride and Prejudice", "author": "Jane Austen", "genre": "Romance", "year": 1813, "pages": 432, "available": true, "description": "Elizabeth Bennet and Mr Darcy clash before slowly understanding each other." },
+  { "id": "4", "title": "The Hobbit", "author": "J.R.R. Tolkien", "genre": "Fantasy", "year": 1937, "pages": 310, "available": true, "description": "Bilbo Baggins leaves his quiet home for an adventure with dwarves and a dragon." },
+  { "id": "5", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "genre": "Fiction", "year": 1925, "pages": 180, "available": false, "description": "A mysterious millionaire throws lavish parties to win back a lost love." },
+  { "id": "6", "title": "Sapiens", "author": "Yuval Noah Harari", "genre": "History", "year": 2011, "pages": 443, "available": true, "description": "A short history of how humans went from hunters to running the planet." },
+  { "id": "7", "title": "The Hitchhiker's Guide to the Galaxy", "author": "Douglas Adams", "genre": "Science Fiction", "year": 1979, "pages": 224, "available": true, "description": "An ordinary man is rescued just before Earth is demolished and tours the galaxy." },
+  { "id": "8", "title": "Jane Eyre", "author": "Charlotte Brontë", "genre": "Romance", "year": 1847, "pages": 532, "available": false, "description": "An orphan becomes a governess and uncovers secrets in a gloomy mansion." },
+  { "id": "9", "title": "Brave New World", "author": "Aldous Huxley", "genre": "Dystopian", "year": 1932, "pages": 311, "available": true, "description": "A future society keeps everyone happy, but at the cost of freedom." },
+  { "id": "10", "title": "The Martian", "author": "Andy Weir", "genre": "Science Fiction", "year": 2011, "pages": 369, "available": true, "description": "An astronaut stranded on Mars uses science to survive until rescue." },
+  { "id": "11", "title": "Educated", "author": "Tara Westover", "genre": "Memoir", "year": 2018, "pages": 334, "available": false, "description": "A woman raised without school teaches herself and goes on to earn a PhD." },
+  { "id": "12", "title": "Frankenstein", "author": "Mary Shelley", "genre": "Horror", "year": 1818, "pages": 280, "available": true, "description": "A scientist creates a living being and is horrified by what he has made." }
+]
