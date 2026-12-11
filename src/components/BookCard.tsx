@@ -1,4 +1,4 @@
-import {Link} from 'react-router';
+import { Link } from 'react-router';
 import type { Book } from '../types/book';
 
 interface BookCardProps {
@@ -9,7 +9,7 @@ export default function BookCard({book}: BookCardProps) {
     return (
         <article className="book-card">
             <h2>
-                <link to={`/books/${book.id}`}>{book.title}</link>
+                <Link to={`/books/${book.id}`}>{book.title}</Link>
             </h2>
             <p>
                 {book.author} . {book.year}
