@@ -1,5 +1,5 @@
 interface LoadingStateProps{
-    meesage?: string;
+    message?: string;
 }
 
 export default function LoadingState({message = 'Loading...'}: LoadingStateProps) {
