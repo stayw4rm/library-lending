@@ -13,7 +13,7 @@ export default function Layout() {
             <Outlet />
         </main>
         <footer className="site-footer">
-            <p>Library lending... Changes are not saved after a page rrefresh</p>
+            <p>Library lending... Changes are not saved after a page refresh</p>
         </footer>
         </>
     );
