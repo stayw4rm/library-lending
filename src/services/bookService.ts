@@ -18,11 +18,6 @@ export async function getBooks(): Promise<Book[]> {
   return (await response.json()) as Book[];
 }
 
-export async function getBookById(id: string): Promise<Book | undefined> {
-  const books = await getBooks();
-  return books.find((book) => book.id === id);
-}
-
 // Simulated saves: there is no real server, so these just wait and reply
 export async function createBook(data: Omit<Book, 'id'>): Promise<Book> {
   await delay(DELAY_MS);

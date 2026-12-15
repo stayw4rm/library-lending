@@ -1,59 +1,38 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
-import type { Book } from '../types/book';
-import { getBookById } from '../services/bookService';
+import { useBookStore } from '../store/bookStore';
 import LoadingState from '../components/LoadingState';
 import ErrorMessage from '../components/ErrorMessage';
 import EmptyState from '../components/EmptyState';
 
 export default function BookDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const [book, setBook] = useState<Book | undefined>(undefined);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [reloadKey, setReloadKey] = useState(0);
+  const book = useBookStore((state) => state.books.find((b) => b.id === id));
+  const status = useBookStore((state) => state.status);
+  const error = useBookStore((state) => state.error);
+  const fetchBooks = useBookStore((state) => state.fetchBooks);
 
   useEffect(() => {
-    if (!id) return;
-    let ignore = false;
-
-    getBookById(id)
-      .then((data) => {
-        if (!ignore) setBook(data);
-      })
-      .catch((err: unknown) => {
-        if (!ignore) {
-          setError(err instanceof Error ? err.message : 'Something went wrong');
-        }
-      })
-      .finally(() => {
-        if (!ignore) setIsLoading(false);
-      });
-
-    return () => {
-      ignore = true;
-    };
-  }, [id, reloadKey]);
-
-  function handleRetry() {
-    setIsLoading(true);
-    setError(null);
-    setReloadKey((key) => key + 1);
-  }
+    void fetchBooks();
+  }, [fetchBooks]);
 
   return (
     <section>
       <Link to="/books">← Back to books</Link>
 
-      {isLoading && <LoadingState message="Loading book…" />}
+      {(status === 'idle' || status === 'loading') && (
+        <LoadingState message="Loading book…" />
+      )}
 
-      {!isLoading && error && <ErrorMessage message={error} onRetry={handleRetry} />}
+      {status === 'error' && (
+        <ErrorMessage message={error ?? 'Something went wrong'} onRetry={fetchBooks} />
+      )}
 
-      {!isLoading && !error && !book && (
+      {status === 'success' && !book && (
         <EmptyState title="Book not found" message="We couldn't find a book with that ID." />
       )}
 
-      {!isLoading && !error && book && (
+      {status === 'success' && book && (
         <article>
           <h1>{book.title}</h1>
           <dl>
