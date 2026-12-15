@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage';
 import BooksPage from './pages/BooksPage';
 import NotFoundPage from './pages/NotFoundPage';
 import BookDetailPage from './pages/BookDetailPage';
+import AddBookPage from './pages/AddBookPage';
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="books" element={<BooksPage />} />
         <Route path="*" element={<NotFoundPage />} />
         <Route path="books/:id" element={<BookDetailPage/>}/>
+        <Route path="books/new" element={<AddBookPage />} />
       </Route>
     </Routes>
   );

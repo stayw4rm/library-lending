@@ -4,6 +4,7 @@ import BookCard from '../components/BookCard';
 import LoadingState from '../components/LoadingState';
 import ErrorMessage from '../components/ErrorMessage';
 import EmptyState from '../components/EmptyState';
+import { Link } from 'react-router';
 
 export default function BooksPage() {
   const books = useBookStore((state) => state.books);
@@ -18,6 +19,7 @@ export default function BooksPage() {
   return (
     <section>
       <h1>Books</h1>
+      <Link to="/books/new">+ Add a book</Link>
 
       {(status === 'idle' || status === 'loading') && (
         <LoadingState message="Loading books…" />
