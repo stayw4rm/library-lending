@@ -7,6 +7,7 @@ export default function Layout() {
             <nav aria-label="Main navigation">
                 <NavLink to="/" end>Home</NavLink>
                 <NavLink to="/books">books</NavLink>
+                <NavLink to="/login">Log in</NavLink>
             </nav>
         </header>
         <main className="site-main">

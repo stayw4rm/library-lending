@@ -1,13 +1,9 @@
 import type { Book } from '../types/book';
+import { delay } from '../utils/delay';
 
 // One place for the JSON path, so it is never repeated
 const BOOKS_URL = `${import.meta.env.BASE_URL}data/books.json`;
 const DELAY_MS = 500;
-
-// Pretend the "server" takes a moment to reply
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 export async function getBooks(): Promise<Book[]> {
   await delay(DELAY_MS);
