@@ -90,3 +90,16 @@ export function toBookData(values: BookFormValues): Omit<Book, 'id'> {
     available: values.available,
   };
 }
+
+// Turn a saved Book back into form text, so the Edit form starts filled in
+export function toFormValues(book: Book): BookFormValues {
+  return {
+    title: book.title,
+    author: book.author,
+    genre: book.genre,
+    year: String(book.year),
+    pages: String(book.pages),
+    description: book.description,
+    available: book.available,
+  };
+}
