@@ -16,7 +16,7 @@ export default function LoginPage() {
   const location = useLocation();
 
   // Where to go after logging in: the page they were trying to visit, or Books
-  const from = (location.state as { from?: string } | null)?.from ?? '/books';
+  const from = (location.state as { from?: string } | null)?.from ?? '/dashboard';
 
   const [values, setValues] = useState<LoginFormValues>({ username: '', password: '' });
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});

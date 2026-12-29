@@ -5,12 +5,14 @@ import LoadingState from '../components/LoadingState';
 import ErrorMessage from '../components/ErrorMessage';
 import EmptyState from '../components/EmptyState';
 import { Link } from 'react-router';
+import { useAuthStore } from '../store/authStore';
 
 export default function BooksPage() {
   const books = useBookStore((state) => state.books);
   const status = useBookStore((state) => state.status);
   const error = useBookStore((state) => state.error);
   const fetchBooks = useBookStore((state) => state.fetchBooks);
+  const token = useAuthStore((state) => state.token);
 
   useEffect(() => {
     void fetchBooks();
@@ -19,7 +21,7 @@ export default function BooksPage() {
   return (
     <section>
       <h1>Books</h1>
-      <Link to="/books/new">+ Add a book</Link>
+      {token && <Link to="/books/new">+ Add a book</Link>}
 
       {(status === 'idle' || status === 'loading') && (
         <LoadingState message="Loading books…" />

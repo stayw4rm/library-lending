@@ -5,6 +5,7 @@ import LoadingState from '../components/LoadingState';
 import ErrorMessage from '../components/ErrorMessage';
 import EmptyState from '../components/EmptyState';
 import ConfirmDialog from '../components/ConfirmDialog';
+import { useAuthStore } from '../store/authStore';
 
 export default function BookDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -14,6 +15,7 @@ export default function BookDetailPage() {
   const fetchBooks = useBookStore((state) => state.fetchBooks);
   const deleteBook = useBookStore((state) => state.deleteBook);
   const navigate = useNavigate();
+  const token = useAuthStore((state) => state.token);
 
   // Local state: only this page cares whether its dialog is open
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
@@ -71,6 +73,8 @@ export default function BookDetailPage() {
 
           {deleteError && <ErrorMessage message={deleteError} />}
 
+          {token && (
+            <>
           <div className="detail-actions">
             <Link to={`/books/${book.id}/edit`}>Edit</Link>
             <button type="button" onClick={() => setIsDeleteOpen(true)}>
@@ -87,6 +91,8 @@ export default function BookDetailPage() {
             onConfirm={handleDelete}
             onCancel={() => setIsDeleteOpen(false)}
           />
+          </>
+        )}
         </article>
       )}
     </section>
