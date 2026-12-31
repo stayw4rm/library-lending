@@ -1,4 +1,4 @@
-interface LoadingStateProps {
+interface EmptyStateProps {
     title: string;
     message?: string;
 }
