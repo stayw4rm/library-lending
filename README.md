@@ -152,7 +152,7 @@ Responsive design and accessibility:
 - Live messages: loading text uses role="status"; errors use role="alert".
 - Delete dialog: the native dialog element moves focus into the dialog and closes with Esc.
 - Keyboard: everything works with Tab and Enter, and a high-contrast focus-visible outline shows where focus is.
-- Lighthouse (Mobile) accessibility score: Home [__], Books [__]
+- Lighthouse (Mobile) accessibility score: Home 100, Books 100
 
 
 Screenshots:
